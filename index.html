@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cible</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <label class="range-box" for="maxInput">
+        <span>Range 1-</span>
+        <input
+          type="number"
+          id="maxInput"
+          min="1"
+          max="1000000"
+          value="100"
+          aria-label="Maximum de la range"
+        />
+      </label>
+      <span class="attempts" id="attemptsLabel">0</span>
+    </header>
+
+    <section class="board" aria-live="polite">
+      <div class="box">
+        <span class="label">Cible</span>
+        <strong id="targetValue">—</strong>
+      </div>
+      <div class="box" id="currentBox">
+        <span class="label">Tirage</span>
+        <strong id="currentValue">—</strong>
+      </div>
+    </section>
+
+    <p class="status" id="statusText">Tire un nombre.</p>
+
+    <section class="actions">
+      <button type="button" id="generateBtn">Regénérer</button>
+      <button type="button" id="validateBtn" disabled>C'est la cible</button>
+      <button type="button" id="restartBtn">Recommencer</button>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
