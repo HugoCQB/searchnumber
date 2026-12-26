@@ -133,10 +133,11 @@ button {
   touch-action: manipulation;
 }
 
+button:hover:not(:disabled),
 button:active:not(:disabled),
-button:hover:not(:disabled) {
-  background: var(--fg);
-  color: var(--bg);
+button:focus-visible:not(:disabled) {
+  background: var(--bg);
+  color: var(--fg);
 }
 
 button:disabled {
