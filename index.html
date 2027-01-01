@@ -3,45 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cible</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <title>Battle Royale des vies</title>
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
   <main class="app">
-    <header class="top">
-      <label class="range-box" for="maxInput">
-        <span>Range 1-</span>
-        <input
-          type="number"
-          id="maxInput"
-          min="1"
-          max="1000000"
-          value="100"
-          aria-label="Maximum de la range"
-        />
+    <header class="params">
+      <label class="field">
+        <span>1–</span>
+        <input id="maxInput" type="number" min="2" max="400" value="60" aria-label="Nombre de joueurs" />
       </label>
-      <span class="attempts" id="attemptsLabel">0</span>
+      <label class="field">
+        <span>Vies</span>
+        <input id="goalInput" type="number" min="1" max="100" value="8" aria-label="Vies initiales" />
+      </label>
+      <button type="button" id="autoBtn" class="ghost sm" aria-pressed="false">⚡ Auto</button>
+      <button type="button" id="soundBtn" class="ghost sm icon-btn" aria-pressed="true" title="Son">🔊</button>
     </header>
 
-    <section class="board" aria-live="polite">
-      <div class="box">
-        <span class="label">Cible</span>
-        <strong id="targetValue">—</strong>
+    <section class="podium" id="podium" aria-label="Survivants en tête"></section>
+
+    <section class="tracker">
+      <div class="tracker-top">
+        <label class="field compact">
+          <span>🎯</span>
+          <input id="targetInput" type="number" min="1" max="400" value="7" aria-label="Joueur cible" />
+        </label>
+        <span id="targetMeta" class="tracker-meta">Rang #7 · 8/8 PV</span>
       </div>
-      <div class="box" id="currentBox">
-        <span class="label">Tirage</span>
-        <strong id="currentValue">—</strong>
+      <div class="bar"><i id="targetBar"></i></div>
+      <div class="tracker-foot">
+        <svg id="sparkline" viewBox="0 0 220 26" preserveAspectRatio="none" aria-hidden="true">
+          <polyline id="sparkLine" fill="none" stroke="url(#gSpark)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="" />
+          <defs>
+            <linearGradient id="gSpark" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff3ec8" />
+              <stop offset="50%" stop-color="#ffe600" />
+              <stop offset="100%" stop-color="#00ff88" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span id="streakBadge" class="streak">SURVIE 0</span>
       </div>
     </section>
 
-    <p class="status" id="statusText">Tire un nombre.</p>
-
-    <section class="actions">
-      <button type="button" id="generateBtn">Regénérer</button>
-      <button type="button" id="validateBtn" disabled>C'est la cible</button>
-      <button type="button" id="restartBtn">Recommencer</button>
+    <section class="arena" id="arena">
+      <div class="arena-head">
+        <span id="badge">Prêt · <strong id="current">—</strong></span>
+        <div class="arena-right">
+          <span id="aliveCount">60/60 vivants</span>
+          <span id="subScore">— PV</span>
+          <button type="button" id="toggleAllBtn" class="link-btn">Classement</button>
+        </div>
+      </div>
+      <div class="killfeed" id="killfeed" aria-live="polite"></div>
+      <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+      <div class="grid" id="arenaGrid" role="list"></div>
     </section>
+
+    <footer class="actions">
+      <button type="button" id="rollBtn" class="primary">
+        <i id="rollCooldown" class="cooldown"></i>
+        <span id="rollLabel">Frapper</span>
+      </button>
+      <button type="button" id="restartBtn" class="ghost">Recommencer</button>
+    </footer>
   </main>
+
+  <dialog id="fullModal" class="modal">
+    <div class="modal-head">
+      <strong>Survivants & éliminés</strong>
+      <button type="button" id="closeModalBtn" class="ghost sm">✕</button>
+    </div>
+    <ol id="fullList" class="list"></ol>
+  </dialog>
 
   <script src="app.js" defer></script>
 </body>
